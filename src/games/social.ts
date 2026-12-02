@@ -24,7 +24,7 @@ export type Ctx = {
   speak(text: string): void
 }
 export type GameDef = {
-  id: 'mafia' | 'night' | 'baloot'; title: string; titleHTML: string; eyebrow: string; tagline: string; rules: string; theme: Theme
+  id: 'mafia' | 'night' | 'baloot' | 'kalimat'; title: string; titleHTML: string; eyebrow: string; tagline: string; rules: string; theme: Theme
   lineup: string[]
   mood(s: SocialState): Mood
   seat(id: string, p: SeatPub, ctx: Ctx): Partial<CampSeat>
@@ -262,7 +262,7 @@ export function mountSocial(def: GameDef) {
     connection.send(JSON.stringify({type: 'chat', text})); input.value = ''
   })
   root.addEventListener('click', e => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-card],[data-pick]')
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-card],[data-pick],[data-w],[data-tile],[data-slot]')
     if (!el) return
     if (!audio) { try { audio = new Audio(); audio.setVolumes(0, .9) } catch { audio = null } try { speechSynthesis.speak(new SpeechSynthesisUtterance(' ')) } catch { /* unlock speech on iOS */ } }
     audio?.unlock()

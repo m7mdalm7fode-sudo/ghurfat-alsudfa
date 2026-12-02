@@ -597,3 +597,81 @@ button{cursor:pointer}
 .bt .bb.decl{background:#4f7a62;color:#fff;animation:bl-pulse 1.1s ease-in-out infinite}
 @keyframes bl-pulse{50%{box-shadow:0 3px 0 #000,0 0 0 2px #000,0 0 16px 4px rgba(127,190,150,.6)}}
 .calm .bt *{animation-duration:.01s !important;animation-delay:0s !important}
+
+/* ================= «كلمات المجلس» ================= */
+.app.kalimat .stage-host{visibility:hidden}
+.app.kalimat .topbar .turn,.app.kalimat .role-chip{display:none}
+.kw{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;gap:2cqw;padding:6.5cqw 2cqw 2cqw;
+  background:radial-gradient(ellipse 75% 65% at 50% 42%,#26343a 0%,#1a2428 55%,#111719 100%);color:#e9e2d2}
+.kw .board{display:grid;place-items:center}
+.kgrid{display:grid;direction:ltr;grid-template-columns:repeat(var(--cols),var(--cs));grid-template-rows:repeat(var(--rows),var(--cs));gap:2px;--cs:min(5.1cqw,58px);
+  padding:5px;background:#0e1416;border-radius:10px;box-shadow:0 0 0 1px #8f7c5a,0 10px 30px rgba(0,0,0,.5)}
+.kc{border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.kc.e{background:transparent}
+.kc.l{background:#f2eee6;color:#1d1d26;font-weight:900;font-size:calc(var(--cs) * .56);cursor:pointer}
+.kc.l[class*="own-"]{background:var(--pc);color:#1a1612}
+.kc.l.sel{box-shadow:inset 0 0 0 3px #e6d3a3;background:#fff8e6}
+.kc.l.sel[class*="own-"]{background:var(--pc)}
+.kc.c{background:#2c3a40;display:grid;grid-template-rows:1fr;gap:1px;padding:1px}
+.kc.c.n2{grid-template-rows:1fr 1fr}
+.kc .cl{position:relative;display:grid;place-items:center;text-align:center;font-size:calc(var(--cs) * .18);line-height:1.15;padding:1px 2px;border-radius:3px;background:#34454c;color:#e9e2d2;cursor:pointer;overflow:hidden;direction:rtl}
+.kc.n2 .cl{font-size:calc(var(--cs) * .15)}
+.kc .cl.emo{font-size:calc(var(--cs) * .5)}
+.kc.n2 .cl.emo{font-size:calc(var(--cs) * .3)}
+.kc .cl i{position:absolute;font-style:normal;font-size:calc(var(--cs) * .16);color:#e6d3a3;left:1px;bottom:0}
+.kc .cl.on{background:#e6d3a3;color:#1d1a14}.kc .cl.on i{color:#1d1a14}
+.kc .cl.done{opacity:.45}
+.kw .side{display:flex;flex-direction:column;gap:max(6px,1cqw);min-width:0;justify-content:flex-start}
+.kps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kp{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:rgba(12,16,18,.75);box-shadow:0 0 0 2px var(--pc);font-size:max(11px,1.35cqw)}
+.kp img{width:max(24px,3cqw);height:max(24px,3cqw);border-radius:50%;object-fit:cover;object-position:50% 20%;image-rendering:pixelated;background:#2a1a12}
+.kp b{color:var(--pc);font-size:max(14px,1.8cqw)}
+.kp.turn{background:var(--pc);color:#1a1612}.kp.turn b{color:#1a1612}
+.kround{margin-inline-start:auto;color:#cdbb98;font-size:max(11px,1.3cqw)}
+.kclue{min-height:max(40px,6cqw);display:grid;place-items:center}
+.kq{font-size:max(15px,2.2cqw);font-weight:800;text-align:center;background:rgba(12,16,18,.75);padding:6px 14px;border-radius:12px;box-shadow:0 0 0 1px #8f7c5a}
+.kq.emo{font-size:max(30px,4.5cqw);padding:2px 18px}
+.khint{color:#cdbb98;font-size:max(12px,1.5cqw);text-align:center;margin:4px 0 0}
+.kslots,.ktiles,.kacts{display:flex;flex-wrap:wrap;justify-content:center;gap:max(4px,.6cqw)}
+.kslots{direction:rtl}
+.ks,.kt{all:unset;cursor:pointer;display:grid;place-items:center;width:max(32px,4.4cqw);height:max(36px,4.8cqw);border-radius:7px;font-weight:900;font-size:max(17px,2.5cqw)}
+.ks{background:#f2eee6;color:#1d1d26;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.ks.lock{background:#d8ccb0;color:#4a3f2c}
+.kt{background:#d9b26a;color:#2a2214;box-shadow:0 3px 0 #6e5428}
+.kt:disabled{background:#2e3a3f;box-shadow:none;cursor:default}
+.ks:disabled,.kt:disabled{cursor:default}
+.kt:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #6e5428}
+.kb{all:unset;cursor:pointer;padding:.4em 1em;border-radius:999px;font-weight:800;font-size:max(14px,1.8cqw);background:#2e3a3f;color:#e9e2d2;box-shadow:0 0 0 1px #000,0 3px 0 #000}
+.kb.ok{background:#7fbf8e;color:#11261a}
+.kb:disabled{opacity:.4;cursor:default}
+.kover{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.kover:empty{display:none}
+.kres{pointer-events:auto;background:rgba(14,19,21,.96);border-radius:14px;padding:14px 26px;box-shadow:0 0 0 1px #8f7c5a,0 10px 30px rgba(0,0,0,.6);display:grid;justify-items:center;gap:8px}
+.kres>b{color:#e6d3a3;font-size:max(16px,2.4cqw)}
+.kres ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:220px}
+.kres li{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 3px 0 0 var(--pc)}
+.kres li img{width:26px;height:26px;border-radius:50%;object-fit:cover;image-rendering:pixelated}
+.kres li b{margin-inline-start:auto;color:var(--pc);font-size:18px}
+.kw{grid-template-columns:auto minmax(0,1fr);gap:1.6cqw;padding:6cqw 1.6cqw 1.6cqw}
+.kgrid{--cs:min(5.7cqw,64px);gap:2px}
+.kc .cl{font-size:calc(var(--cs) * .21);font-weight:600}
+.kc.n2 .cl{font-size:calc(var(--cs) * .17)}
+/* Full-screen grid; the clue panel slides in only while a clue is picked. */
+.kw{grid-template-columns:minmax(0,1fr) 0;grid-template-rows:auto minmax(0,1fr);gap:1cqw 0;padding:1cqw 1.2cqw 1.2cqw;transition:grid-template-columns .25s}
+.kw.picking{grid-template-columns:minmax(0,1fr) 36%;column-gap:1.4cqw}
+.kw .kps{grid-column:1/-1;padding-inline-end:12cqw;min-height:max(30px,4cqw)}
+.kw .board{container-type:size;min-height:0;min-width:0}
+.kgrid{--cs:min(calc((100cqw - 10px - (var(--cols) - 1) * 2px) / var(--cols)),calc((100cqh - 10px - (var(--rows) - 1) * 2px) / var(--rows)));padding:5px}
+.kw .side{overflow:hidden;justify-content:center}
+.kw:not(.picking) .side{visibility:hidden}
+.kstat{color:#e6d3a3;font-weight:800;font-size:max(12px,1.5cqw)}
+.kround{margin-inline-start:auto}
+/* The grid always keeps the full screen; the clue panel floats over the far half. */
+.kw,.kw.picking{grid-template-columns:minmax(0,1fr)}
+.kw .side{position:absolute;top:calc(max(30px,4cqw) + 2cqw);bottom:1.4cqw;width:min(40%,360px);z-index:5;padding:1.2cqw;border-radius:14px;
+  background:rgba(14,19,21,.93);box-shadow:0 0 0 1px #8f7c5a,0 10px 30px rgba(0,0,0,.6);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.kw .side[data-at="l"]{left:1.2cqw;transform:translateX(-12px)}
+.kw .side[data-at="r"],.kw .side:not([data-at]){right:1.2cqw;transform:translateX(12px)}
+.kw.picking .side{opacity:1;pointer-events:auto;transform:none;visibility:visible}
+.kw .kps{padding-inline-end:0;padding-inline-start:max(96px,12cqw)}

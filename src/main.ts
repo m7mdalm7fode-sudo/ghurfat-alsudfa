@@ -11,6 +11,7 @@ const GAMES = [
   {id: 'mafia', title: 'الذيابة', players: '٤–١٠ لاعبين', blurb: 'ذيابة مختبئين بين أهل الديرة. بالليل يختارون ضحية، وبالنهار يتناقش الجميع ويصوّتون.', chars: ['p6', 'p9', 'p4'], icon: '🔪'},
   {id: 'night', title: 'القطوة السوداء', players: '٤–١٢ لاعبًا', blurb: 'أوراق محاكمة مخفية، اتهامات وقطة سوداء… وإذا حلّ الليل اختار الخونة من يغتالون.', chars: ['p10', 'p7', 'p12'], icon: '🌑'},
   {id: 'baloot', title: 'بلوت', players: '٤ لاعبين · البوت يكمّل الناقص', blurb: 'فريقين ضد بعض: اشترِ صن أو حكم، العب أكلاتك صح، وسجّل مشاريعك… أول من يوصل ١٥٢ يفوز.', chars: ['p3', 'p4', 'p2'], icon: '♠️'},
+  {id: 'kalimat', title: 'كلمات المجلس', players: '١–٤ لاعبين · البوت يكمّل', blurb: 'كلمات متقاطعة بتلميحات من ديرتنا: دلة وبشت ونوخذة وعرضة. اختر تلميح، رتّب حروفه، وخلّ الشبكة تتلوّن باسمك.', chars: ['p4', 'p8', 'p11'], icon: '🧩'},
 ] as const
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}[c]!))
@@ -39,6 +40,7 @@ async function boot() {
   if (game === 'mafia') return (await import('./games/mafia')).mountMafia()
   if (game === 'night') return (await import('./games/night')).mountNight()
   if (game === 'baloot') return (await import('./games/baloot')).mountBaloot()
+  if (game === 'kalimat') return (await import('./games/kalimat')).mountKalimat()
   hub()
 }
 boot().catch(e => { console.error(e); document.querySelector('#ui')!.innerHTML = `<div class="fatal">تعذر تشغيل اللعبة: ${esc(String(e))}</div>` })
